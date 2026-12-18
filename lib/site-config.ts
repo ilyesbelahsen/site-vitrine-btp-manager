@@ -1,3 +1,5 @@
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+
 export const siteConfig = {
   productName: 'BTP Manager',
   webAppUrl: '',
@@ -5,10 +7,10 @@ export const siteConfig = {
   googlePlayUrl: '',
   contactEmail: '',
   screenshots: {
-    dashboard: '',
-    chantier: '',
-    mobile: '',
-    finance: '',
+    dashboard: `${basePath}/Dashboard.png`,
+    chantier: `${basePath}/Chantier.png`,
+    mobile: `${basePath}/Mobile.png`,
+    finance: `${basePath}/Finance.png`,
   },
 }
 
