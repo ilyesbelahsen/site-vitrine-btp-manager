@@ -9,6 +9,7 @@ export const siteConfig = {
     chantier: '',
     mobile: '',
     finance: '',
+    payroll: '',
   },
 }
 

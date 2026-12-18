@@ -12,7 +12,7 @@ export function ScreenshotFrame({ src, alt, label, variant = 'desktop' }: Screen
     <figure className={`screenshot-frame screenshot-${variant}`}>
       <div className="frame-chrome" aria-hidden="true">
         <span /><span /><span />
-        <div className="frame-address">btp-manager.app</div>
+        <div className="frame-address">BTP MANAGER</div>
       </div>
       <div className="frame-content">
         {src ? (

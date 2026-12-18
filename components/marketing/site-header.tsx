@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { ArrowUpRight, Menu, HardHat } from 'lucide-react'
+import { ArrowUpRight, HardHat } from 'lucide-react'
+import { MobileMenu } from '@/components/marketing/mobile-menu'
 import { configuredHref, siteConfig } from '@/lib/site-config'
 
 const navItems = [
@@ -24,13 +25,7 @@ export function SiteHeader() {
         <a className="header-cta" href={appUrl ?? '#acces'} target={appUrl ? '_blank' : undefined} rel={appUrl ? 'noreferrer' : undefined}>
           Accéder à l’application <ArrowUpRight size={16} aria-hidden="true" />
         </a>
-        <details className="mobile-menu">
-          <summary aria-label="Ouvrir le menu"><Menu size={21} aria-hidden="true" /></summary>
-          <nav aria-label="Navigation mobile">
-            {navItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
-            <a href={appUrl ?? '#acces'} target={appUrl ? '_blank' : undefined} rel={appUrl ? 'noreferrer' : undefined}>Accéder à l’application</a>
-          </nav>
-        </details>
+        <MobileMenu navItems={navItems} appUrl={appUrl} />
       </div>
     </header>
   )

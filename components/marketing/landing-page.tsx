@@ -14,12 +14,15 @@ const benefits = [
 const features = [
   { id: 'chantiers', index: 'CHANTIERS', title: 'Le chantier, dans son contexte.', text: 'Retrouvez les budgets, les tâches et les équipes affectées. Gardez une vue claire de l’activité sans disperser les informations entre plusieurs outils.', image: 'chantier', alt: 'Capture de la gestion des chantiers, des budgets, des tâches et des équipes', caption: 'La gestion des chantiers' },
   { id: 'pointage', index: 'POINTAGE', title: 'Le terrain renseigne. Le bureau suit.', text: 'Depuis le mobile, les ouvriers choisissent un chantier, démarrent et terminent leur journée, déclarent leurs tâches et peuvent ajouter un commentaire. L’historique reste consultable.', image: 'mobile', alt: 'Capture de l’écran mobile de pointage des équipes', caption: 'Le pointage depuis le mobile', reverse: true },
-  { id: 'pilotage', index: 'PILOTAGE', title: 'Une lecture plus nette de l’activité.', text: 'Visualisez les chantiers actifs, le chiffre d’affaires, les dépenses, les coûts et la marge. Retrouvez aussi le suivi financier, la facturation et les encaissements.', image: 'finance', alt: 'Capture du suivi financier et des indicateurs de pilotage', caption: 'Le suivi financier de l’entreprise' },
+  { id: 'depenses', index: 'DÉPENSES', title: 'Les dépenses restent liées au chantier.', text: 'Saisissez et suivez les dépenses par chantier. Les pointages validés et les coûts aident à mieux lire l’activité et à préparer les éléments administratifs.', image: 'finance', alt: 'Capture du suivi des dépenses et des indicateurs de pilotage', caption: 'Dépenses et activité de l’entreprise' },
+  { id: 'pilotage', index: 'PILOTAGE', title: 'Une lecture plus nette de l’activité.', text: 'Visualisez les chantiers actifs, le chiffre d’affaires, les coûts et la marge. Le suivi financier rassemble aussi le reporting, la facturation et les encaissements.', image: 'finance', alt: 'Capture du suivi financier et des indicateurs de pilotage', caption: 'Le suivi financier de l’entreprise', reverse: true },
+  { id: 'paie', index: 'PAIE', title: 'Préparer les éléments, garder le contrôle.', text: 'À partir des heures validées, retrouvez les majorations et indemnités disponibles pour préparer les éléments de paie. Les exports dépendent des formats pris en charge.', image: 'payroll', alt: 'Capture de la préparation des éléments de paie', caption: 'Les éléments de paie', reverse: true },
+
 ]
 
 const roles = [
   { title: 'Dirigeants', text: 'Piloter les chantiers, les coûts, les dépenses et les indicateurs de l’entreprise.', icon: HardHat },
-  { title: 'Comptables', text: 'Consulter les heures validées, préparer les éléments de paie et retrouver les exports disponibles.', icon: ReceiptText },
+  { title: 'Comptables', text: 'Consulter les heures validées, retrouver les majorations et indemnités disponibles, préparer les éléments de paie et les exports pris en charge.', icon: ReceiptText },
   { title: 'Conducteurs de travaux', text: 'Suivre l’avancement des chantiers et les équipes qui y sont affectées.', icon: ClipboardList },
   { title: 'Ouvriers', text: 'Pointer sur mobile, déclarer les tâches de la journée et consulter l’historique.', icon: UsersRound },
 ]
@@ -63,7 +66,7 @@ export function LandingPage() {
             <p className="hero-note">Un outil pensé pour les réalités du bâtiment.</p>
           </div>
           <div className="hero-visual">
-            <div className="visual-index"><span>VOTRE ACTIVITÉ</span><span>01 — PILOTAGE</span></div>
+            <div className="visual-index"><span>VOTRE ACTIVITÉ</span><span>TABLEAU DE BORD</span></div>
             <ScreenshotFrame src={shots.dashboard} alt="Tableau de bord de BTP Manager présentant les indicateurs de l’entreprise" label="Le tableau de bord de l’entreprise" />
           </div>
         </section>
@@ -72,9 +75,9 @@ export function LandingPage() {
           <div className="section-wrap benefits-inner">
             <div className="section-intro"><p className="eyebrow">LE QUOTIDIEN, SIMPLIFIÉ</p><h2>Moins d’informations éparpillées.<br /><span>Plus de visibilité utile.</span></h2></div>
             <div className="benefit-list">
-              {benefits.map(({ title, text, icon: Icon }, i) => (
+              {benefits.map(({ title, text, icon: Icon }) => (
                 <article className="benefit-item" key={title}>
-                  <span className="benefit-number">0{i + 1}</span><Icon size={20} strokeWidth={1.7} aria-hidden="true" />
+                  <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
                   <div><h3>{title}</h3><p>{text}</p></div>
                 </article>
               ))}
